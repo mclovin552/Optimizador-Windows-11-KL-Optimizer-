@@ -28,3 +28,7 @@ irm https://raw.githubusercontent.com/mclovin552/Optimizador-Windows-11-KL-Optim
 * **💻 Motor Nativo en C++:** Incluye `KL_Optimizer.cpp` para quienes deseen compilar o utilizar la versión de consola en C++.
 
 ---
+
+## 📄 Licencia
+
+Proyecto de código abierto bajo licencia **GPL-3.0**.
