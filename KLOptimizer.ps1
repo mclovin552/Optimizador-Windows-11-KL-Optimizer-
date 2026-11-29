@@ -1,10 +1,7 @@
-#Requires -Version 5.1
-# KL Optimizer - ejecutar con:
-#   irm https://raw.githubusercontent.com/mclovin552/KL-Optimizer/main/KLOptimizer.ps1 | iex
+
 
 $ScriptUrl = 'https://raw.githubusercontent.com/mclovin552/KL-Optimizer/main/KLOptimizer.ps1'
 
-# ---------- Auto-elevar a administrador ----------
 $esAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
            ).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $esAdmin) {
@@ -19,7 +16,7 @@ if (-not $esAdmin) {
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
-# ---------- Ayudantes ----------
+
 function Set-Reg {
     param($Path, $Name, $Value, $Type = 'DWord')
     if (-not (Test-Path $Path)) { New-Item -Path $Path -Force | Out-Null }
@@ -42,7 +39,7 @@ $CDM  = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'
 $PERS = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
 $UltimateGuid = '99999999-9999-9999-9999-999999999999'
 
-# ---------- Lista de ajustes (Apply = activar, Undo = desactivar/revertir) ----------
+
 $Tweaks = @(
     [ordered]@{
         Name = 'Plan de energia Maximo rendimiento'; Risk = 'Bajo'
@@ -325,7 +322,7 @@ $Tweaks = @(
     }
 )
 
-# ---------- Categorias ----------
+
 $Cat = @{
     'Plan de energia Maximo rendimiento'        = 'Rendimiento'
     'Desactivar Power Throttling'               = 'Rendimiento'
@@ -366,7 +363,7 @@ $script:SectionDesc = @{
     'Limpieza'          = 'Libera espacio y quita apps preinstaladas.'
 }
 
-# ---------- Interfaz ----------
+
 $xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -626,17 +623,16 @@ function New-Card {
     return $b
 }
 
-# ---------- Cabecera de ventana ----------
 $window.FindName('TitleBar').Add_MouseLeftButtonDown({ $script:Window.DragMove() })
 $window.FindName('Sidebar').Add_MouseLeftButtonDown({ $script:Window.DragMove() })
 $window.FindName('BtnMin').Add_Click({ $script:Window.WindowState = 'Minimized' })
 $window.FindName('BtnClose').Add_Click({ $script:Window.Close() })
 
-# ---------- Paneles ----------
+
 $script:Panels = @{}
 $script:Rows = @()
 
-# Inicio
+
 $homePanel = New-Object Windows.Controls.StackPanel
 $info = [ordered]@{}
 try { $cs = Get-CimInstance Win32_ComputerSystem; $info['Equipo'] = ("$($cs.Manufacturer) $($cs.Model)").Trim() } catch {}
@@ -679,7 +675,7 @@ $quick.Children.Add($bR) | Out-Null; $quick.Children.Add($bA) | Out-Null
 $homePanel.Children.Add($quick) | Out-Null
 $script:Panels['Inicio'] = $homePanel
 
-# Categorias con ajustes
+
 $riskStyle = @{
     'Bajo'  = @('#1F3A2A', '#7EE2A8')
     'Medio' = @('#3D3420', '#F2C94C')
@@ -754,7 +750,6 @@ foreach ($catName in 'Rendimiento', 'Juegos', 'Perifericos y red', 'Privacidad',
 
 foreach ($k in $script:Panels.Keys) { $ContentPanel.Children.Add($script:Panels[$k]) | Out-Null }
 
-# ---------- Menu lateral ----------
 $navItems = @(
     @{ N = 'Inicio';            G = [char]0xE80F },
     @{ N = 'Rendimiento';       G = [char]0xE945 },
@@ -776,7 +771,7 @@ foreach ($n in $navItems) {
     if (-not $firstNav) { $firstNav = $rb }
 }
 
-# ---------- Botones de la barra de acciones ----------
+
 $window.FindName('BtnApply').Add_Click({ Invoke-Selected 'Apply' })
 $window.FindName('BtnUndo').Add_Click({ Invoke-Selected 'Undo' })
 $window.FindName('BtnRec').Add_Click({ Select-Recommended })
