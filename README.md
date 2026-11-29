@@ -13,6 +13,7 @@ Abre **PowerShell** y pega el siguiente comando para abrir **KL Optimizer** al i
 ```powershell
 irm https://raw.githubusercontent.com/mclovin552/Optimizador-Windows-11-KL-Optimizer-/main/KLOptimizer.ps1 | iex
 ```
+<img width="1274" height="799" alt="image" src="https://github.com/user-attachments/assets/bd0c32c4-8a7a-480d-8b72-7780147b003f" />
 
 ---
 
